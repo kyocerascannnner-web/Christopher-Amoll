@@ -1,0 +1,4 @@
+pymupdf
+rapidocr-onnxruntime==1.4.4
+openpyxl
+pillow

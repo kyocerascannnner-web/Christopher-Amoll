@@ -1,0 +1,27 @@
+name: Build Windows installer
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --upgrade pip
+      - run: python -m pip install -r requirements.txt tkinterdnd2 pyinstaller
+      - name: Build program
+        run: >
+          python -m PyInstaller --noconfirm --windowed --name BillingMeterReading
+          --collect-all rapidocr_onnxruntime --collect-all tkinterdnd2
+          --hidden-import numpy --hidden-import cv2 --hidden-import onnxruntime
+          --hidden-import PIL.ImageTk app.py
+      - run: choco install innosetup -y --no-progress
+      - run: '& "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer.iss'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BillingMeterReading_Setup
+          path: Output/BillingMeterReading_Setup.exe

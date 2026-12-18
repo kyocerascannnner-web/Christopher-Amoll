@@ -1,0 +1,4 @@
+# Add your own Kyocera models here, one per line (lines starting with # are ignored).
+# The app uses this list to correct small OCR slips in the model name.
+# Example:
+# ECOSYS M3655idn
